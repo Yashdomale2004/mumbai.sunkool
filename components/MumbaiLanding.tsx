@@ -3,7 +3,6 @@ import FilmSelector from "@/components/FilmSelector";
 import FaqAccordion from "@/components/FaqAccordion";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import GlowCard from "@/components/GlowCard";
-import NanoLayerStack from "@/components/NanoLayerStack";
 import StatReveal from "@/components/StatReveal";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import ProtectionStats from "@/components/ProtectionStats";
@@ -112,26 +111,32 @@ const nanoStats = [
 const whySunkoolFeatures = [
   {
     icon: "heat" as const,
-    title: "Nano Ceramic Heat Rejection",
+    title: "Engineered for Heat Rejection",
     description:
-      "Designed to block infrared rays and help prevent excessive solar heat from entering your car.",
+      "The nano-ceramic films of SUNKOOL are manufactured for heat rejection without using metal technology.",
   },
   {
     icon: "uv" as const,
-    title: "High UV Protection",
+    title: "High UV Rejection",
     description:
-      "Up to 99–100% UV rejection across the SUNKOOL range, helping protect occupants and interiors.",
+      "Based on the quality of the film, the company claims 99-100% UV rejection in their films.",
   },
   {
     icon: "eye" as const,
-    title: "Optical Clarity",
-    description: "Higher VLT variants let you enjoy heat protection without a heavily tinted look.",
+    title: "Excellent Optical Clarity",
+    description:
+      "There are high-VLT films in the range of the company that are meant for customers seeking heat protection without a highly tinted appearance.",
   },
   {
     icon: "signal" as const,
-    title: "Signal-safe Technology",
+    title: "Signal Safe Technology",
     description:
-      "Metal-free nano-ceramic construction stays compatible with GPS, mobile phones and toll-tag systems.",
+      "This is because of the non-metallic construction of the films which helps allow vehicle signals to connect.",
+  },
+  {
+    icon: "hex" as const,
+    title: "Multiple Film Qualities",
+    description: "There are multiple qualities in the range of SUNKOOL films to choose from.",
   },
 ];
 
@@ -248,40 +253,28 @@ export default function MumbaiLanding() {
           </h1>
 
           <p
-            className="hero-subtext font-bold text-white"
+            className="hero-subtext font-medium text-white"
             style={{ filter: "drop-shadow(0 2px 12px rgba(0,0,0,0.75))" }}
           >
-            Mumbai&rsquo;s coastal heat, humidity and heavy traffic make driving uncomfortable
-            fast. SUNKOOL nano-ceramic window film blocks infrared heat and UV rays while
-            keeping visibility and signal clarity intact.
+            Whether you&rsquo;re commuting through Mumbai&rsquo;s busy roads, driving in the
+            afternoon or leaving your vehicle parked outdoors, solar heat can quickly make the
+            cabin uncomfortable. A good window film addresses heat, glare and UV exposure
+            together &mdash; and you don&rsquo;t necessarily need an extremely dark film to
+            get meaningful heat rejection.
           </p>
         </div>
       </section>
 
-      {/* Hero CTA — kept (not deleted), just moved below the fold so the first
-          viewport is headline + intro line only, per the hero spec above. */}
-      <section className="hero-cta-section relative w-full bg-black">
-        <div className="container-lux flex justify-center py-10 sm:py-12">
-          <a
-            href="/contact"
-            className="hero-cta-btn reveal-fade-up inline-flex items-center justify-center rounded-full bg-kool px-8 py-3.5 font-display text-base font-semibold text-black transition-[transform,box-shadow,background-color] duration-300 ease-[var(--ease-lux)] hover:-translate-y-0.5 hover:bg-glow hover:shadow-xl hover:shadow-kool/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-kool/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-          >
-            Get a Film Recommendation &rarr;
-          </a>
-        </div>
-      </section>
-
-
       {/* 2. Why Use Car Window Film in Mumbai? */}
       <section className="relative w-full bg-black">
-        <div className="container-lux py-16 sm:py-20 lg:py-28">
+        <div className="container-lux py-16 sm:py-20 lg:py-28 text-center">
           <p className="reveal-fade-up eyebrow text-gradient-sun">Mumbai Heat Protection</p>
 
           <h2 className="text-gradient-sun headline text-balance mt-4 text-[clamp(42px,4vw,64px)]">
             Why Use Car <span className="text-gradient-electric">Window Film in Mumbai?</span>
           </h2>
 
-          <Paragraph className="mt-6 max-w-[760px]">
+          <Paragraph className="mt-6 max-w-[760px] mx-auto font-bold">
             Mumbai motorists have to deal with bright sun, glaring reflections, stop-and-go
             traffic and cars that heat up fast when left outside. Window film can solve several
             of these daily hassles without compromising visibility or connectivity.
@@ -331,41 +324,34 @@ export default function MumbaiLanding() {
       {/* 3. Built for Mumbai Roads & Weather */}
       <section className="mumbai-heat-section relative w-full border-t border-white/10">
         <div className="container-lux relative py-16 sm:py-20 lg:py-28">
-          <div className="grid gap-10 lg:grid-cols-[13fr_12fr] lg:gap-16">
-            <div className="reveal-fade-up relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10 lg:order-1 lg:aspect-auto lg:min-h-[420px]">
+          <div className="text-center">
+            <Eyebrow color="kool" className="text-center">Built for Mumbai Roads &amp; Weather</Eyebrow>
+            <SectionHeading className="text-center">
+              <span className="text-heat">Mumbai</span>{" "}
+              <span className="text-heat">Heat?</span>
+              <br />
+              <span className="text-gradient-electric">Control It With</span>{" "}
               <Image
-                src="/images/mumbai-skyline-traffic.png"
-                alt="Mumbai coastal skyline and expressway traffic near the Bandra-Worli Sea Link under intense midday sun"
-                fill
-                className="object-cover"
+                src="/images/logo-mark.png"
+                alt="Sunkool"
+                width={613}
+                height={123}
+                className="inline-block h-[0.85em] w-auto align-baseline"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-            </div>
+            </SectionHeading>
+          </div>
 
-            <div>
-              <Eyebrow color="kool">Built for Mumbai Roads &amp; Weather</Eyebrow>
-              <SectionHeading>
-                <span className="text-heat">Mumbai</span>{" "}
-                <span className="text-heat">Heat?</span>{" "}
-                <span className="text-gradient-electric">Control It With</span>{" "}
-                <Image
-                  src="/images/logo-mark.png"
-                  alt="Sunkool"
-                  width={613}
-                  height={123}
-                  className="inline-block h-[0.85em] w-auto align-baseline"
-                />
-              </SectionHeading>
+          <div className="mt-8 grid gap-10 lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-16">
+            <Paragraph className="w-full max-w-[1200px] mx-auto text-left font-bold lg:col-span-full">
+              Whether you&rsquo;re commuting through Mumbai&rsquo;s busy roads, driving in the
+              afternoon or leaving your vehicle parked outdoors, solar heat can quickly make the
+              cabin uncomfortable. A good window film addresses heat, glare and UV exposure
+              together &mdash; and you don&rsquo;t necessarily need an extremely dark film to
+              get meaningful heat rejection.
+            </Paragraph>
 
-              <Paragraph className="mt-6">
-                Whether you&rsquo;re commuting through Mumbai&rsquo;s busy roads, driving in the
-                afternoon or leaving your vehicle parked outdoors, solar heat can quickly make the
-                cabin uncomfortable. A good window film addresses heat, glare and UV exposure
-                together &mdash; and you don&rsquo;t necessarily need an extremely dark film to
-                get meaningful heat rejection.
-              </Paragraph>
-
-              <div className="reveal-stagger mt-8 grid grid-cols-2 gap-6">
+            <div className="lg:mb-8">
+              <div className="reveal-stagger grid grid-cols-2 gap-6">
                 {[
                   { icon: "sun" as const, label: "Intense coastal sunlight and humidity through peak daytime hours" },
                   { icon: "road" as const, label: "Long drives along the Western Express Highway & Eastern Express Highway" },
@@ -395,6 +381,16 @@ export default function MumbaiLanding() {
                 Less solar heat. Less glare. More comfortable driving.
               </p>
             </div>
+
+            <div className="reveal-fade-up relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10 lg:aspect-auto lg:min-h-[420px]">
+              <Image
+                src="/images/mumbai-skyline-traffic.png"
+                alt="Mumbai coastal skyline and expressway traffic near the Bandra-Worli Sea Link under intense midday sun"
+                fill
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+            </div>
           </div>
         </div>
       </section>
@@ -408,7 +404,7 @@ export default function MumbaiLanding() {
               <span className="text-sun">Reduced Glare.</span>{" "}
               <span className="text-gradient-electric">Cooler Cabin.</span>
             </SectionHeading>
-            <Paragraph className="mx-auto mt-6 max-w-[560px]">
+            <Paragraph className="mx-auto mt-6 max-w-[560px] font-bold">
               Drag the slider to see how SUNKOOL nano-ceramic film changes the light coming
               through the glass.
             </Paragraph>
@@ -436,50 +432,58 @@ export default function MumbaiLanding() {
           }}
         />
         <div className="mx-auto w-full max-w-[1400px] px-6 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-28">
-          <div className="grid gap-12 lg:grid-cols-[43fr_57fr] lg:gap-16">
-            <div>
-              <Eyebrow color="white">Why SUNKOOL for Car Window Film in Mumbai?</Eyebrow>
-              <SectionHeading>
-                <span className="text-sun">More Than Just</span>
-                <br />
-                <span className="text-gradient-electric">Dark Glass.</span>
-              </SectionHeading>
+          <div>
+            <Eyebrow color="white">Why SUNKOOL for Car Window Film in Mumbai?</Eyebrow>
+            <SectionHeading>
+              <span className="text-sun">More Than Just</span>
+              <br />
+              <span className="text-gradient-electric">Dark Glass.</span>
+            </SectionHeading>
 
-              <Paragraph className="mt-6">
-                A darker window doesn&rsquo;t necessarily equal superior heat rejection.
-                Standard window tinting usually pays more attention to aesthetics, but darkness
-                is not the only specification to consider when selecting a film.
-              </Paragraph>
-              <Paragraph className="mt-4">
-                Nano-ceramic films are developed in a completely different way &mdash; ceramic
-                particles are incorporated into the film structure to achieve infrared heat
-                rejection while still allowing transparency and signals to pass through. Important
-                specifications include heat rejection, infrared rejection, UV rejection, VLT,
-                optical clarity, signal compatibility, film durability and installation quality.
-              </Paragraph>
+            <Paragraph className="mt-6 w-full max-w-[1200px] text-left font-bold">
+              A darker window doesn&rsquo;t necessarily equal superior heat rejection.
+              Standard window tinting usually pays more attention to aesthetics, but darkness
+              is not the only specification to consider when selecting a film.
+            </Paragraph>
+            <Paragraph className="mt-4 w-full max-w-[1200px] text-left font-bold">
+              Nano-ceramic films are developed in a completely different way &mdash; ceramic
+              particles are incorporated into the film structure to achieve infrared heat
+              rejection while still allowing transparency and signals to pass through. Important
+              specifications include heat rejection, infrared rejection, UV rejection, VLT,
+              optical clarity, signal compatibility, film durability and installation quality.
+            </Paragraph>
 
-              <div className="reveal-stagger mt-10 grid gap-5 sm:grid-cols-2">
+            <div className="content-layout mt-10">
+              <div className="summary-grid reveal-stagger">
                 {whySunkoolFeatures.map((feature) => (
                   <GlowCard
                     key={feature.title}
                     cornerGlow
-                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-7"
+                    className="summary-card rounded-2xl border border-white/10 bg-white/[0.03] p-5"
                   >
                     <span className="glow-card-icon text-kool">
                       <Icon name={feature.icon} />
                     </span>
-                    <p className="text-gradient-silver mt-4 font-display text-lg font-semibold sm:text-xl">
+                    <p className="text-gradient-silver mt-3 font-display text-base font-semibold sm:text-lg">
                       {feature.title}
                     </p>
-                    <p className="mt-2 text-[15px] leading-relaxed text-silver-soft sm:text-base sm:line-clamp-2 lg:line-clamp-1">
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-silver-soft sm:text-sm">
                       {feature.description}
                     </p>
                   </GlowCard>
                 ))}
               </div>
-            </div>
 
-            <NanoLayerStack layers={filmLayers} />
+              <Image
+                src="/images/layer.png"
+                alt={`Exploded view of the SUNKOOL nano-ceramic film's five layers: ${filmLayers
+                  .map((layer) => layer.title)
+                  .join(", ")}`}
+                width={500}
+                height={410}
+                className="summary-image reveal-fade-up border border-white/10"
+              />
+            </div>
           </div>
 
           <div className="reveal-stagger mt-14 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/10 pt-12 sm:grid-cols-3 lg:grid-cols-6">
@@ -502,7 +506,7 @@ export default function MumbaiLanding() {
             *Values vary based on film series and VLT selected.
           </p>
 
-          <CtaLink href="/contact">Explore SUNKOOL Window Films &rarr;</CtaLink>
+          <CtaLink href="https://www.sunkool.in/window-film">Explore SUNKOOL Window Films &rarr;</CtaLink>
         </div>
       </section>
 
@@ -515,7 +519,7 @@ export default function MumbaiLanding() {
             <span className="text-gradient-electric">By The Numbers</span>
           </SectionHeading>
 
-          <div className="reveal-stagger mt-10 grid gap-8 border-t border-white/10 pt-10 sm:grid-cols-3">
+          <div className="reveal-stagger mt-10 grid gap-8 border-t border-white/10 pt-10 text-center sm:grid-cols-3">
             <div>
               <p
                 className="stat-value font-display text-4xl font-extrabold sm:text-5xl"
@@ -572,7 +576,7 @@ export default function MumbaiLanding() {
                 <p className="text-gradient-silver font-display text-[15px] font-semibold sm:text-base">
                   {benefit.title}
                 </p>
-                <p className="mt-1 text-[15px] leading-relaxed text-silver-soft">
+                <p className="mt-1 text-[15px] font-bold leading-relaxed text-silver-soft">
                   {benefit.description}
                 </p>
               </GlowCard>
@@ -587,7 +591,7 @@ export default function MumbaiLanding() {
                 className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
               >
                 <p className="font-display text-[15px] font-bold text-kool sm:text-base">{spec.title}</p>
-                <p className="mt-1 text-[15px] leading-relaxed text-silver-soft">{spec.description}</p>
+                <p className="mt-1 text-[15px] font-bold leading-relaxed text-silver-soft">{spec.description}</p>
               </GlowCard>
             ))}
           </div>
@@ -603,7 +607,7 @@ export default function MumbaiLanding() {
             <span className="text-gradient-electric">Film for Your Car in Mumbai</span>
           </SectionHeading>
 
-          <Paragraph className="mt-6 max-w-[760px]">
+          <Paragraph className="mt-6 max-w-[760px] font-bold">
             There isn&rsquo;t one window film that is automatically right for every car. Your
             choice should depend on your vehicle&rsquo;s existing glass, required VLT, driving
             conditions and preferred level of heat rejection &mdash; not darkness alone.
@@ -624,8 +628,8 @@ export default function MumbaiLanding() {
             </Paragraph>
           </div>
 
-          <CtaLink href="/contact">
-            Not sure which one is suitable for your car? Get a SUNKOOL recommendation &rarr;
+          <CtaLink href="https://www.sunkool.in/contact">
+            Not sure which film suits your car? Get a recommendation from SUNKOOL &rarr;
           </CtaLink>
 
           <div className="reveal-fade-up mt-8 rounded-2xl border border-sun/30 bg-gradient-to-r from-black via-sun/10 to-sun/25 p-6 sm:p-7">
@@ -641,7 +645,7 @@ export default function MumbaiLanding() {
             </p>
           </div>
 
-          <CtaLink href="/contact">
+          <CtaLink href="https://www.sunkool.in/window-film">
             Check the latest regulations before installation &rarr;
           </CtaLink>
         </div>
@@ -662,7 +666,7 @@ export default function MumbaiLanding() {
                 <span className="text-gradient-electric">Film Installation in Mumbai</span>
               </h2>
 
-              <Paragraph className="mt-6 max-w-[680px] lg:max-w-none">
+              <Paragraph className="mt-6 max-w-[680px] font-bold lg:max-w-none">
                 A good film application relies not only on the film itself but on every step
                 around it. The installation affects the look of the film, its optical
                 properties and its durability.
@@ -670,13 +674,15 @@ export default function MumbaiLanding() {
 
               <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
                 <a
-                  href="/contact"
+                  href="https://www.sunkool.in/contact"
                   className="inline-flex items-center justify-center rounded-full bg-kool px-8 py-3.5 font-display text-base font-semibold text-black transition-[transform,box-shadow,background-color] duration-300 ease-[var(--ease-lux)] hover:-translate-y-0.5 hover:bg-glow hover:shadow-xl hover:shadow-kool/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-kool/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                 >
                   Book Professional Installation
                 </a>
                 <a
-                  href="/contact"
+                  href="https://api.whatsapp.com/send/?phone=917028146972&text=Hi+SUNKOOL%2C+I%E2%80%99m+interested+in+professional+window+film+installation+for+my+car.+Please+share+the+details.&type=phone_number&app_absent=0"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center rounded-sm text-base font-semibold text-kool transition-colors hover:text-glow focus:outline-none focus-visible:ring-2 focus-visible:ring-kool/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                 >
                   Talk to SUNKOOL About Installation &rarr;
@@ -709,8 +715,9 @@ export default function MumbaiLanding() {
 
           <div className="reveal-stagger mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {installSteps.map((step, index) => (
-              <div
+              <GlowCard
                 key={step.title}
+                cornerGlow
                 className="reveal-card reveal-card-kool rounded-[18px] border border-white/10 bg-white/[0.03] p-7"
               >
                 <span className="reveal-card-icon text-gradient-electric font-display text-3xl font-extrabold">
@@ -722,7 +729,7 @@ export default function MumbaiLanding() {
                 <p className="mt-2 text-[15px] leading-relaxed text-silver-soft">
                   {step.description}
                 </p>
-              </div>
+              </GlowCard>
             ))}
           </div>
         </div>
@@ -746,7 +753,6 @@ export default function MumbaiLanding() {
                 <span className="text-gradient-electric">Installers</span>
               </SectionHeading>
             </div>
-            <CtaLink href="/contact">Contact for full list &rarr;</CtaLink>
           </div>
 
           <div className="reveal-stagger mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -776,17 +782,10 @@ export default function MumbaiLanding() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-kool bg-black/40 px-4 py-2.5 font-display text-sm font-semibold text-kool transition-colors duration-300 ease-[var(--ease-lux)] hover:bg-kool/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-kool/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-kool bg-black/40 px-4 py-2.5 font-display text-sm font-semibold text-kool transition-colors duration-300 ease-[var(--ease-lux)] hover:bg-kool/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-kool/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                   >
                     <Icon name="gmapPin" className="h-4 w-4" />
                     Directions
-                  </a>
-                  <a
-                    href="/contact"
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-kool px-4 py-2.5 font-display text-sm font-semibold text-black transition-[transform,box-shadow,background-color] duration-300 ease-[var(--ease-lux)] hover:-translate-y-0.5 hover:bg-glow hover:shadow-lg hover:shadow-kool/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-kool/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-                  >
-                    <Icon name="phone" className="h-4 w-4" />
-                    Call
                   </a>
                 </div>
               </GlowCard>
@@ -806,7 +805,7 @@ export default function MumbaiLanding() {
                 <br />
                 <span className="text-gradient-electric">Film in Mumbai</span>
               </h2>
-              <Paragraph className="mt-6 max-w-[620px]">
+              <Paragraph className="mt-6 max-w-[620px] font-bold">
                 Wanting to install car window film in Mumbai? SUNKOOL provides nano-ceramic
                 window films tailored to their heat rejection, UV blocking, visibility and signal
                 safety properties. Don&rsquo;t just choose a film by judging its darkness &mdash;
@@ -816,16 +815,10 @@ export default function MumbaiLanding() {
 
               <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5">
                 <a
-                  href="/contact"
+                  href="https://www.sunkool.in/contact"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-kool px-8 py-3.5 font-display text-base font-semibold text-black transition-[transform,box-shadow,background-color] duration-300 ease-[var(--ease-lux)] hover:-translate-y-0.5 hover:bg-glow hover:shadow-xl hover:shadow-kool/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-kool/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:w-auto"
                 >
                   Get a Film Recommendation &rarr;
-                </a>
-                <a
-                  href="/contact"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-kool bg-black/40 px-8 py-3.5 font-display text-base font-semibold text-kool transition-[transform,box-shadow,background-color] duration-300 ease-[var(--ease-lux)] hover:-translate-y-0.5 hover:bg-kool/10 hover:shadow-lg hover:shadow-kool/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-kool/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:w-auto"
-                >
-                  Contact SUNKOOL &rarr;
                 </a>
               </div>
             </div>
@@ -845,38 +838,6 @@ export default function MumbaiLanding() {
         </div>
       </section>
 
-      {/* 11. Final CTA */}
-      <section className="relative w-full border-t border-white/10 bg-black">
-        <div className="container-lux py-16 sm:py-20 lg:py-28">
-          <div className="mx-auto max-w-[760px] text-center">
-            <Eyebrow color="kool">Ready When You Are</Eyebrow>
-            <SectionHeading>
-              <span className="text-gradient-sun">Make Your Mumbai</span>{" "}
-              <span className="text-gradient-electric">Drive More Comfortable</span>
-            </SectionHeading>
-            <Paragraph className="mx-auto mt-6 max-w-[620px]">
-              Mumbai&rsquo;s heat and sunlight don&rsquo;t have to make every drive
-              uncomfortable. Choose window film based on heat rejection, UV protection,
-              visibility, VLT and installation quality &mdash; not just darkness.
-            </Paragraph>
-
-            <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
-              <a
-                href="/contact"
-                className="inline-flex items-center justify-center rounded-full bg-kool px-8 py-3.5 font-display text-base font-semibold text-black transition-[transform,box-shadow,background-color] duration-300 ease-[var(--ease-lux)] hover:-translate-y-0.5 hover:bg-glow hover:shadow-xl hover:shadow-kool/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-kool/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-              >
-                Find the Right SUNKOOL Film for Your Car
-              </a>
-              <a
-                href="/contact"
-                className="inline-flex items-center rounded-sm text-base font-semibold text-kool transition-colors hover:text-glow focus:outline-none focus-visible:ring-2 focus-visible:ring-kool/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-              >
-                Get a Quote &rarr;
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

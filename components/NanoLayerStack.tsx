@@ -61,7 +61,7 @@ export default function NanoLayerStack({
   return (
     <div
       ref={containerRef}
-      className={`nano-image-frame relative flex min-h-[300px] w-full items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-black p-4 sm:min-h-[560px] sm:p-8 lg:h-full lg:min-h-[640px] lg:p-10 ${className}`}
+      className={`nano-image-frame relative flex w-full aspect-[759/641] items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-black p-4 sm:p-8 lg:p-10 ${className}`}
     >
       <div className="nano-image-inner relative h-full max-h-[760px] w-full max-w-[820px]">
         <Image

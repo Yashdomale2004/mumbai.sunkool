@@ -121,55 +121,126 @@ export default function FilmSelector({ films }: { films: Film[] }) {
           {active.tagline}
         </p>
 
-        {/* Numeric specs first, in their own grid — every screen size, from
-            360px mobile up through desktop, so percentage cards never
-            interleave with the icon/feature cards below. */}
-        <div className="reveal-stagger mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-          {(
-            [
-              { label: "Visible Light Transmission (VLT)", value: active.vlt },
-              { label: "Infrared Rejection (IR)", value: active.ir },
-              { label: "Total Solar Energy Rejected (TSER)", value: active.tser },
-              { label: "UV Rejection", value: active.uv },
-            ] as const
-          ).map((metric) => (
-            <GlowCard
-              key={metric.label}
-              cornerGlow
-              className="flex min-h-[128px] flex-col items-center justify-center rounded-[20px] border border-white/10 bg-white/[0.03] px-3 py-5 text-center"
+        {/* One shared grid so each numeric card sits directly above its
+            related feature card (VLT/IR, TSER/UV Rejection, Heat/Signal,
+            UV Protection/Clarity) — positions come from named grid-areas in
+            .cards-grid, not from source order. */}
+        <div className="cards-grid reveal-stagger mt-6">
+          <GlowCard
+            cornerGlow
+            className="vlt-card flex min-h-[128px] flex-col items-center justify-center rounded-[20px] border border-white/10 bg-white/[0.03] px-3 py-5 text-center"
+          >
+            <p className="max-w-full text-balance text-[12px] uppercase leading-[1.35] tracking-[0.04em] text-fog">
+              Visible Light Transmission (VLT)
+            </p>
+            <p
+              className="stat-value mt-3 justify-center font-display text-[30px] font-extrabold leading-none"
+              style={{ color: "#4aabff" }}
+              aria-label={`${active.vlt} percent`}
             >
-              <p className="max-w-full text-balance text-[12px] uppercase leading-[1.35] tracking-[0.04em] text-fog">
-                {metric.label}
-              </p>
-              <p
-                className="stat-value mt-3 justify-center font-display text-[30px] font-extrabold leading-none"
-                style={{ color: "#4aabff" }}
-                aria-label={`${metric.value} percent`}
-              >
-                <AnimatedNumber end={metric.value} />
-                <span className="static-part">%</span>
-              </p>
-            </GlowCard>
-          ))}
-        </div>
+              <AnimatedNumber end={active.vlt} />
+              <span className="static-part">%</span>
+            </p>
+          </GlowCard>
 
-        {/* Icon/feature cards in their own separate grid, below all four
-            numeric cards. */}
-        <div className="reveal-stagger mt-3 grid grid-cols-2 gap-3 sm:mt-4 sm:gap-5 lg:grid-cols-4">
-          {featureIcons.map((feature) => (
-            <GlowCard
-              key={feature.label}
-              cornerGlow
-              className="flex flex-col justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-5"
+          <GlowCard
+            cornerGlow
+            className="tser-card flex min-h-[128px] flex-col items-center justify-center rounded-[20px] border border-white/10 bg-white/[0.03] px-3 py-5 text-center"
+          >
+            <p className="max-w-full text-balance text-[12px] uppercase leading-[1.35] tracking-[0.04em] text-fog">
+              Total Solar Energy Rejected (TSER)
+            </p>
+            <p
+              className="stat-value mt-3 justify-center font-display text-[30px] font-extrabold leading-none"
+              style={{ color: "#4aabff" }}
+              aria-label={`${active.tser} percent`}
             >
-              <span className="glow-card-icon text-kool">
-                <FeatureIcon icon={feature.icon} />
-              </span>
-              <p className="mt-3 text-[15px] font-medium leading-snug text-white sm:text-base">
-                {feature.label}
-              </p>
-            </GlowCard>
-          ))}
+              <AnimatedNumber end={active.tser} />
+              <span className="static-part">%</span>
+            </p>
+          </GlowCard>
+
+          <GlowCard
+            cornerGlow
+            className="heat-card flex flex-col justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-5"
+          >
+            <span className="glow-card-icon text-kool">
+              <FeatureIcon icon={featureIcons[0].icon} />
+            </span>
+            <p className="mt-3 text-[15px] font-medium leading-snug text-white sm:text-base">
+              {featureIcons[0].label}
+            </p>
+          </GlowCard>
+
+          <GlowCard
+            cornerGlow
+            className="uv-protection-card flex flex-col justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-5"
+          >
+            <span className="glow-card-icon text-kool">
+              <FeatureIcon icon={featureIcons[2].icon} />
+            </span>
+            <p className="mt-3 text-[15px] font-medium leading-snug text-white sm:text-base">
+              {featureIcons[2].label}
+            </p>
+          </GlowCard>
+
+          <GlowCard
+            cornerGlow
+            className="ir-card flex min-h-[128px] flex-col items-center justify-center rounded-[20px] border border-white/10 bg-white/[0.03] px-3 py-5 text-center"
+          >
+            <p className="max-w-full text-balance text-[12px] uppercase leading-[1.35] tracking-[0.04em] text-fog">
+              Infrared Rejection (IR)
+            </p>
+            <p
+              className="stat-value mt-3 justify-center font-display text-[30px] font-extrabold leading-none"
+              style={{ color: "#4aabff" }}
+              aria-label={`${active.ir} percent`}
+            >
+              <AnimatedNumber end={active.ir} />
+              <span className="static-part">%</span>
+            </p>
+          </GlowCard>
+
+          <GlowCard
+            cornerGlow
+            className="uv-rejection-card flex min-h-[128px] flex-col items-center justify-center rounded-[20px] border border-white/10 bg-white/[0.03] px-3 py-5 text-center"
+          >
+            <p className="max-w-full text-balance text-[12px] uppercase leading-[1.35] tracking-[0.04em] text-fog">
+              UV Rejection
+            </p>
+            <p
+              className="stat-value mt-3 justify-center font-display text-[30px] font-extrabold leading-none"
+              style={{ color: "#4aabff" }}
+              aria-label={`${active.uv} percent`}
+            >
+              <AnimatedNumber end={active.uv} />
+              <span className="static-part">%</span>
+            </p>
+          </GlowCard>
+
+          <GlowCard
+            cornerGlow
+            className="signal-card flex flex-col justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-5"
+          >
+            <span className="glow-card-icon text-kool">
+              <FeatureIcon icon={featureIcons[1].icon} />
+            </span>
+            <p className="mt-3 text-[15px] font-medium leading-snug text-white sm:text-base">
+              {featureIcons[1].label}
+            </p>
+          </GlowCard>
+
+          <GlowCard
+            cornerGlow
+            className="clarity-card flex flex-col justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-5"
+          >
+            <span className="glow-card-icon text-kool">
+              <FeatureIcon icon={featureIcons[3].icon} />
+            </span>
+            <p className="mt-3 text-[15px] font-medium leading-snug text-white sm:text-base">
+              {featureIcons[3].label}
+            </p>
+          </GlowCard>
         </div>
       </div>
     </div>

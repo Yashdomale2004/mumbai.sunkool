@@ -164,6 +164,130 @@
     }
   }
 
+  /* "Why SUNKOOL" summary-card grid + layer image, sized to an exact
+     desktop reference layout. Below `lg` everything is fluid/stacked so
+     nothing overflows or gets cropped on narrow screens. */
+  .content-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    .content-layout {
+      width: 100%;
+      max-width: 1200px;
+      display: grid;
+      grid-template-columns: 572px 1fr;
+      column-gap: 40px;
+      align-items: start;
+    }
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    .summary-grid {
+      grid-template-columns: repeat(2, 280px);
+    }
+  }
+
+  .summary-card {
+    width: 100%;
+    min-height: 172px;
+  }
+
+  .summary-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  @media (min-width: 1024px) {
+    .summary-card {
+      width: 280px;
+    }
+  }
+
+  .summary-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 360 / 295;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+  }
+
+  @media (min-width: 1024px) {
+    .summary-image {
+      width: 620px;
+      height: 508px;
+      justify-self: end;
+    }
+  }
+
+  /* FilmSelector's 8-card metric+feature grid — grid-area placement keeps
+     each numeric card directly above its related feature card (VLT/IR,
+     TSER/UV Rejection, Heat/Signal, UV Protection/Clarity) regardless of
+     source order. */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "vlt tser"
+      "ir uvRejection"
+      "heat uvProtection"
+      "signal clarity";
+    gap: 12px;
+  }
+
+  @media (min-width: 768px) {
+    .cards-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-areas:
+        "vlt tser heat uvProtection"
+        "ir uvRejection signal clarity";
+      gap: 20px;
+    }
+  }
+
+  .vlt-card {
+    grid-area: vlt;
+  }
+
+  .ir-card {
+    grid-area: ir;
+  }
+
+  .tser-card {
+    grid-area: tser;
+  }
+
+  .uv-rejection-card {
+    grid-area: uvRejection;
+  }
+
+  .heat-card {
+    grid-area: heat;
+  }
+
+  .signal-card {
+    grid-area: signal;
+  }
+
+  .uv-protection-card {
+    grid-area: uvProtection;
+  }
+
+  .clarity-card {
+    grid-area: clarity;
+  }
+
   /* Premium highlighted-word treatment: a sharp blue gradient wordmark with a
      soft radial glow sitting behind it (not a text-shadow, so the letters
      stay crisp). Used for the one important word/phrase at the end of a
@@ -516,6 +640,24 @@
     }
   }
 
+  /* Bright sapphire hairline across the footer's top edge, with a soft
+     blurred glow beneath it so it reads as the page's final accent. */
+  .footer-glow-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(88, 167, 232, 0.75) 50%,
+      transparent 100%
+    );
+    box-shadow: 0 0 6px rgba(88, 167, 232, 0.5);
+    pointer-events: none;
+  }
+
   .skip-link {
     z-index: 100;
     background: var(--color-electric);
@@ -592,7 +734,7 @@
 }
 
 .city-hero h1 {
-  font-size: clamp(42px, 6vw, 92px);
+  font-size: clamp(42px, 4vw, 64px);
   line-height: 1.02;
   margin: 0;
 }
@@ -610,17 +752,33 @@
 }
 
 .city-hero p {
-  max-width: 680px;
-  margin: 14px auto 0;
-  font-size: clamp(16px, 1.5vw, 22px);
-  line-height: 1.5;
+  max-width: 1210px;
+  margin-top: 14px;
+  margin-inline: auto;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.625;
+}
+
+@media (min-width: 640px) {
+  .city-hero p {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .city-hero p {
+    font-size: 19px;
+  }
 }
 
 /* Mobile hero (<768px) — rebuilt as a natural document flow instead of a
-   fixed-viewport, all-absolute overlay: a clamped-height image with only
-   the heading overlaid on it, then the paragraph and CTA as normal
-   in-flow content on solid black. Nothing above this query is touched, so
-   desktop/tablet (>=768px) render exactly as before. */
+   fixed-viewport, all-absolute overlay: the image wrapper is sized to the
+   source photo's own aspect ratio (rather than a tall clamped height) so
+   object-fit: cover never has to crop it away, then the heading,
+   paragraph and CTA follow as normal in-flow content on solid black.
+   Nothing above this query is touched, so desktop/tablet (>=768px) render
+   exactly as before. */
 @media (max-width: 767px) {
   .city-hero {
     height: auto;
@@ -631,12 +789,9 @@
     position: relative;
     inset: auto;
     width: 100%;
-    height: clamp(360px, 48svh, 470px);
+    height: auto;
+    aspect-ratio: 1893 / 831;
     overflow: hidden;
-  }
-
-  .city-hero-image {
-    object-position: 48% center;
   }
 
   /* Desktop's full-hero gradient is replaced by one scoped to the image
@@ -658,8 +813,6 @@
     pointer-events: none;
   }
 
-  /* flex (not block) so the heading's pull-up margin below can't collapse
-     into this container's own top edge. */
   .city-hero-content {
     position: static;
     left: auto;
@@ -677,13 +830,8 @@
     max-width: calc(100% - 40px);
     margin-left: auto;
     margin-right: auto;
-    /* Pulls the heading up by its own (2-line) rendered height plus 28px,
-       so it overlaps the image with its bottom edge landing ~28px above
-       the image's bottom edge — then margin-bottom pays that back so the
-       paragraph right after it isn't dragged up too and lands just past
-       the image instead. */
-    margin-top: calc(-2 * clamp(36px, 10vw, 46px) * 0.98 - 28px);
-    margin-bottom: 28px;
+    margin-top: 24px;
+    margin-bottom: 12px;
     font-size: clamp(36px, 10vw, 46px);
     line-height: 0.98;
     font-weight: 800;
@@ -732,7 +880,8 @@
     background 0.35s ease-out;
 }
 
-.glow-card::before {
+.glow-card::before,
+.reveal-card::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -748,7 +897,8 @@
   pointer-events: none;
 }
 
-.glow-card > * {
+.glow-card > *,
+.reveal-card > * {
   position: relative;
   z-index: 1;
 }
@@ -763,7 +913,8 @@
     0 0 26px -8px rgba(255, 255, 255, 0.14);
 }
 
-.glow-card:hover::before {
+.glow-card:hover::before,
+.reveal-card:hover::before {
   opacity: 1;
 }
 

@@ -1,17 +1,20 @@
 /* Shared presentational building blocks for the SUNKOOL Mumbai landing page. */
 
 import { Icon, type IconName } from "./LandingIcons";
+import GlowCard from "./GlowCard";
 
 export function Eyebrow({
   children,
   color = "heat",
+  className = "",
 }: {
   children: React.ReactNode;
   color?: "heat" | "kool" | "white";
+  className?: string;
 }) {
   const colorClass =
     color === "heat" ? "text-heat" : color === "kool" ? "text-kool" : "text-white";
-  return <p className={`reveal-fade-up eyebrow ${colorClass}`}>{children}</p>;
+  return <p className={`reveal-fade-up eyebrow ${colorClass} ${className}`}>{children}</p>;
 }
 
 export function SectionHeading({
@@ -126,20 +129,17 @@ export function IconCard({
   description: string;
 }) {
   return (
-    <div
-      className={`group reveal-card relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:bg-white/[0.06] sm:p-6 ${
+    <GlowCard
+      cornerGlow
+      className={`reveal-card rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:bg-white/[0.06] sm:p-6 ${
         color === "kool" ? "reveal-card-kool" : ""
       }`}
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[rgba(125,211,255,0.55)] opacity-40 blur-3xl transition-opacity duration-500 ease-out group-hover:opacity-80"
-      />
       <span className={`reveal-card-icon ${color === "heat" ? "text-heat" : "text-kool"}`}>
         <Icon name={icon} />
       </span>
       <p className="text-gradient-silver mt-4 font-display text-lg font-semibold sm:text-xl">{title}</p>
-      <p className="mt-2 text-[15px] leading-relaxed text-white/85 sm:text-base">{description}</p>
-    </div>
+      <p className="mt-2 text-[15px] font-bold leading-relaxed text-white/85 sm:text-base">{description}</p>
+    </GlowCard>
   );
 }

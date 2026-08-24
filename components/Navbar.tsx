@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 
 export default function Navbar() {
   return (
@@ -8,16 +7,16 @@ export default function Navbar() {
       style={{ height: "var(--header-height)" }}
     >
       <nav className="container-lux flex h-full items-center">
-        <Link className="relative z-10 block" aria-label="SUNKOOL home" href="/">
+        <a className="relative z-10 -ml-4 block sm:-ml-8" aria-label="SUNKOOL home" href="https://sunkool.in">
           <Image
             src="/logo.png"
             alt="SUNKOOL"
             width={220}
             height={55}
             priority
-            className="h-10 w-auto object-contain brightness-110 sm:h-11"
+            className="h-20 w-auto object-contain brightness-110 sm:h-32"
           />
-        </Link>
+        </a>
       </nav>
     </header>
   );
