@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollAnimations from "@/components/ScrollAnimations";
+import LocationPermission from "@/components/LocationPermission";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -29,6 +30,7 @@ export default function RootLayout({
         </a>
         <SmoothScroll />
         <ScrollAnimations />
+        <LocationPermission />
         <Navbar />
         <div style={{ height: "var(--header-height)" }} aria-hidden="true" />
         <main id="main-content">{children}</main>
